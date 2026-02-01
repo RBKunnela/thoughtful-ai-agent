@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA - Autonomous AI Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#chat-input" class="skip-link">Skip to chat</a>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">ARIA</h1>
+                <p class="tagline">Autonomous Reasoning & Intelligence Agent</p>
+                <div class="badges">
+                    <span class="badge badge-primary">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        ARMOUR Framework
+                    </span>
+                    <span class="badge badge-purple">Alma-Memory</span>
+                    <span class="badge badge-violet">Veritas-Reasoning</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Chat Panel -->
+            <section class="chat-panel" aria-label="Chat conversation">
+                <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                    <!-- Welcome message -->
+                    <div class="message bot-message animate-in">
+                        <div class="message-avatar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2M7.5 13A2.5 2.5 0 005 15.5 2.5 2.5 0 007.5 18a2.5 2.5 0 002.5-2.5A2.5 2.5 0 007.5 13m9 0a2.5 2.5 0 00-2.5 2.5 2.5 2.5 0 002.5 2.5 2.5 2.5 0 002.5-2.5 2.5 2.5 0 00-2.5-2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm <strong>ARIA</strong>, your autonomous AI assistant.</p>
+                            <p>I can help you learn about Thoughtful AI's healthcare automation agents:</p>
+                            <ul>
+                                <li><strong>EVA</strong> - Eligibility Verification</li>
+                                <li><strong>CAM</strong> - Claims Processing</li>
+                                <li><strong>PHIL</strong> - Payment Posting</li>
+                            </ul>
+                            <p>What would you like to know?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="chat-input"
+                            class="chat-input"
+                            placeholder="Ask about healthcare automation..."
+                            autocomplete="off"
+                            aria-label="Type your message"
+                        >
+                        <button class="send-btn" id="send-btn" aria-label="Send message">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="input-actions">
+                        <button class="action-btn" id="clear-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            Clear Chat
+                        </button>
+                        <div class="feedback-area" id="feedback-area" hidden>
+                            <span class="feedback-label">Helpful?</span>
+                            <button class="feedback-btn feedback-yes" onclick="sendFeedback(true)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                                </svg>
+                                Yes
+                            </button>
+                            <button class="feedback-btn feedback-no" onclick="sendFeedback(false)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                                </svg>
+                                No
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Quick Questions -->
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Quick Questions</h2>
+                    <div class="quick-questions">
+                        <button class="quick-btn" onclick="askQuestion('What does EVA do?')">What does EVA do?</button>
+                        <button class="quick-btn" onclick="askQuestion('Tell me about CAM')">Tell me about CAM</button>
+                        <button class="quick-btn" onclick="askQuestion('How does PHIL work?')">How does PHIL work?</button>
+                        <button class="quick-btn" onclick="askQuestion('What are the benefits?')">What are the benefits?</button>
+                        <button class="quick-btn" onclick="askQuestion('Is it HIPAA compliant?')">Is it HIPAA compliant?</button>
+                        <button class="quick-btn" onclick="askQuestion('How do I get started?')">How do I get started?</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <details class="sidebar-section collapsible">
+                    <summary class="sidebar-title">Session Stats</summary>
+                    <div class="stats-grid" id="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-conversations">0</span>
+                            <span class="stat-label">Messages</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-memory">0</span>
+                            <span class="stat-label">Memories</span>
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="refreshStats()" style="margin-top: 12px; width: 100%;">
+                        Refresh Stats
+                    </button>
+                </details>
+
+                <!-- About -->
+                <details class="sidebar-section collapsible">
+                    <summary class="sidebar-title">About ARIA</summary>
+                    <div class="about-content">
+                        <p><strong>Version:</strong> 1.0.0</p>
+                        <p style="margin-top: 12px;"><strong>Capabilities:</strong></p>
+                        <ul>
+                            <li>Contextual memory</li>
+                            <li>Multi-strategy reasoning</li>
+                            <li>Dynamic learning</li>
+                            <li>Natural conversation</li>
+                        </ul>
+                        <p class="powered-by">Powered by ARMOUR Framework</p>
+                    </div>
+                </details>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ARMOUR Framework &bull; WCAG 2.1 AA Accessible</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" hidden>
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

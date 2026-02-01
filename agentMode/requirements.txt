@@ -1,0 +1,16 @@
+# ARMOUR AgentMode Requirements
+# Autonomous AI Agent with Memory and Reasoning
+
+# Core Dependencies
+gradio>=4.0.0
+scikit-learn>=1.0.0
+numpy>=1.21.0
+
+# Optional: API Server
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+
+# Optional: Enhanced NLP
+# sentence-transformers>=2.2.0  # For semantic embeddings
+# torch>=2.0.0                   # For deep learning models
